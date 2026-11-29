@@ -42,6 +42,7 @@ Verified runtime (isolated temp DB): `debt_ledger` add → `count_open=1` → `m
 | **Stale task pointer cleared** | `get_task` now drops the current-task pointer when the task no longer exists. |
 | **4 bugs fixed (2026-11-04)** | LoopGuard escalates (warn 3 / block 5 + `precheck` deny), structured plan constraints enforced, handoff ref leak removed, honest `unverified` integrity. |
 | **v0.1.1 released on GitHub** | Validated 2026-11-03; tag and release `v0.1.1` are published. PyPI and npm still serve 0.1.0 until the packages are uploaded. |
+| **v0.2.0 released on GitHub - PyPI / npm publication under repair** | Tag and release `v0.2.0` are published (poteto + task_orchestrator, tech-debt ledger, typed MemoryStore). The release `Publish` run failed its preflight (pyproject 0.2.0 vs npm manifest 0.1.2; fixed afterwards in `1a6fcd7`). PyPI and npm still serve 0.1.0. |
 
 OSIRIS does not replace your other MCP servers (filesystem, Git, GitHub, shell, browser…). It **coexists** alongside them and drastically cuts what they cost in prompt context.
 

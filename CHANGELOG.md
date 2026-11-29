@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `npm/package.json` version synced to 0.2.0 and ruff E501 line-length errors fixed. The `Publish` run triggered by the `v0.2.0` release failed its preflight (pyproject 0.2.0 vs npm 0.1.2); the tag `v0.2.0` predates this fix, so 0.2.0 is not yet published on PyPI / npm.
+- `npm/package.json` version synced to 0.2.0 and ruff E501 line-length errors fixed. The `Publish` run triggered by the `v0.2.0` release failed its preflight (pyproject 0.2.0 vs npm 0.1.2); the tag `v0.2.0` predates this fix, so the publication of 0.2.0 on PyPI / npm is under repair; both registries still serve 0.1.0.
 
 ## [0.2.0] — 2026-11-29
 
