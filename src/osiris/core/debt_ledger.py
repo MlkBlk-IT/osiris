@@ -1,12 +1,12 @@
 # debt_ledger.py - Unpaid debt ledger for OSIRIS
 # Tracks technical/decision debts in suspension
 
-import sqlite3
 import os
 import time
 
-from osiris.core.db import get_conn
 from osiris.config import Settings
+from osiris.core.db import get_conn
+
 settings = Settings()
 
 
@@ -46,7 +46,12 @@ def DebtEntry(description: str, priority: str, task_id: str = "", linked_task: s
     }
 
 
-def add(description: str, priority: str = "medium", task_id: str = "", linked_task: str = "") -> dict:
+def add(
+    description: str,
+    priority: str = "medium",
+    task_id: str = "",
+    linked_task: str = "",
+) -> dict:
     """Ajoute une dette au ledger.
 
     Args:
@@ -62,7 +67,8 @@ def add(description: str, priority: str = "medium", task_id: str = "", linked_ta
     entry = DebtEntry(description, priority, task_id, linked_task)
     conn = get_conn()
     conn.execute(
-        "INSERT OR IGNORE INTO debt_ledger (id, description, priority, timestamp, status, task_id, linked_task) "
+        "INSERT OR IGNORE INTO debt_ledger "
+        "(id, description, priority, timestamp, status, task_id, linked_task) "
         "VALUES (?, ?, ?, ?, ?, ?, ?)",
         (entry["id"], entry["description"], entry["priority"], entry["timestamp"], entry["status"],
          entry["task_id"], entry["linked_task"]),
@@ -96,7 +102,8 @@ def record(
 
     conn = get_conn()
     conn.execute(
-        "INSERT INTO debt_ledger (id, task_id, description, priority, status, linked_task, timestamp) "
+        "INSERT INTO debt_ledger "
+        "(id, task_id, description, priority, status, linked_task, timestamp) "
         "VALUES (?, ?, ?, ?, ?, ?, ?)",
         (entry_id, task_id, description, priority, status, linked_task, ts),
     )
@@ -146,8 +153,8 @@ def get_open(debt_id: str | None = None, task_id: str | None = None) -> list[dic
     conn = get_conn()
     if debt_id:
         row = conn.execute(
-            "SELECT id, description, priority, timestamp, status, task_id, linked_task FROM debt_ledger "
-            "WHERE id = ? AND status = 'open'",
+            "SELECT id, description, priority, timestamp, status, task_id, linked_task "
+            "FROM debt_ledger WHERE id = ? AND status = 'open'",
             (debt_id,),
         ).fetchone()
         if row:
@@ -171,7 +178,8 @@ def get_open(debt_id: str | None = None, task_id: str | None = None) -> list[dic
         params.append(task_id)
 
     rows = conn.execute(
-        f"SELECT id, description, priority, timestamp, status, task_id, linked_task FROM debt_ledger WHERE {where} ORDER BY timestamp ASC",
+        "SELECT id, description, priority, timestamp, status, task_id, linked_task "
+        f"FROM debt_ledger WHERE {where} ORDER BY timestamp ASC",
         params,
     ).fetchall()
     return [
@@ -197,7 +205,8 @@ def get_all() -> list[dict]:
     _init_db()
     conn = get_conn()
     rows = conn.execute(
-        "SELECT id, description, priority, timestamp, status, task_id, linked_task FROM debt_ledger ORDER BY timestamp ASC"
+        "SELECT id, description, priority, timestamp, status, task_id, linked_task "
+        "FROM debt_ledger ORDER BY timestamp ASC"
     ).fetchall()
     return [
         {
@@ -225,7 +234,8 @@ def list_by_priority(priority: str) -> list[dict]:
     _init_db()
     conn = get_conn()
     rows = conn.execute(
-        "SELECT id, description, priority, timestamp, status, task_id, linked_task FROM debt_ledger "
+        "SELECT id, description, priority, timestamp, status, task_id, linked_task "
+        "FROM debt_ledger "
         "WHERE priority = ? ORDER BY timestamp ASC",
         (priority,),
     ).fetchall()
@@ -299,13 +309,15 @@ def dump(task_id: str | None = None) -> str:
 
     if task_id:
         rows = conn.execute(
-            "SELECT id, description, priority, timestamp, status, task_id, linked_task FROM debt_ledger "
+            "SELECT id, description, priority, timestamp, status, task_id, linked_task "
+            "FROM debt_ledger "
             "WHERE task_id = ? ORDER BY timestamp ASC",
             (task_id,),
         ).fetchall()
     else:
         rows = conn.execute(
-            "SELECT id, description, priority, timestamp, status, task_id, linked_task FROM debt_ledger "
+            "SELECT id, description, priority, timestamp, status, task_id, linked_task "
+            "FROM debt_ledger "
             "ORDER BY timestamp ASC"
         ).fetchall()
 

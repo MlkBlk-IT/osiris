@@ -510,7 +510,8 @@ class Tray:
         while True:
             time.sleep(3)
             p = self.proc
-            if self.wanted and p is not None and p.poll() is not None and restarts < 5 and not self.running():
+            if self.wanted and p is not None and p.poll() is not None \
+                    and restarts < 5 and not self.running():
                 restarts += 1
                 log(f"server exited (code {p.returncode}) -> restart #{restarts}")
                 self.proc = None
@@ -550,7 +551,9 @@ class Tray:
             def go():
                 status, body = http_get(path, method)
                 log(f"{label}: HTTP {status}\n{body[:2000]}")
-                self.notify(f"{label}: " + (summarize(body) if status else f"unreachable - {body[:120]}"))
+                self.notify(
+                    f"{label}: " + (summarize(body) if status else f"unreachable - {body[:120]}")
+                )
 
             self.bg(go)
 
@@ -570,7 +573,9 @@ class Tray:
                     )
                     text = (r.stdout or "").strip() or (r.stderr or "").strip()
                     log(f"{label}: exit {r.returncode}\n{text}")
-                    self.notify(f"{label}: " + (summarize(text) if text else f"done (exit {r.returncode})"))
+                    self.notify(
+                        f"{label}: " + (summarize(text) if text else f"done (exit {r.returncode})")
+                    )
                 except Exception as exc:  # noqa: BLE001
                     self.notify(f"{label} failed: {exc}")
 
@@ -581,15 +586,25 @@ class Tray:
     def copy(self, label: str, text_fn):
         def act(icon=None, item=None):
             text = text_fn() if callable(text_fn) else text_fn
-            self.notify(f"{label} copied to the clipboard." if clipboard(text) else "Clipboard unavailable.")
+            self.notify(
+                f"{label} copied to the clipboard." if clipboard(text) else "Clipboard unavailable."
+            )
 
         return act
 
     def mcp_items(self, MenuItem, Menu):
         """MCP Clients submenu: configuration for any MCP client, ready to paste."""
         return MenuItem("MCP Clients", Menu(
-            MenuItem("Copy MCP config (JSON)", self.copy("MCP config", lambda: json.dumps({"mcpServers": mcp_servers()}, indent=2))),
-            MenuItem("Copy 'claude mcp add' command", self.copy("Claude Code command", lambda: claude_add_command(mcp_servers()))),
+            MenuItem(
+                "Copy MCP config (JSON)",
+                self.copy(
+                    "MCP config", lambda: json.dumps({"mcpServers": mcp_servers()}, indent=2)
+                ),
+            ),
+            MenuItem(
+                "Copy 'claude mcp add' command",
+                self.copy("Claude Code command", lambda: claude_add_command(mcp_servers())),
+            ),
         ))
 
     def log_items(self, MenuItem):
@@ -609,13 +624,18 @@ class Tray:
             self.refresh(True)
 
         return MenuItem("Auto-start", Menu(
-            MenuItem("Start at Windows login", toggle, checked=lambda item: autostart_enabled(), enabled=WIN),
+            MenuItem(
+                "Start at Windows login", toggle,
+                checked=lambda item: autostart_enabled(), enabled=WIN,
+            ),
         ))
 
     # -- menu
     def status_text(self) -> str:
         if self.up:
-            return f"Service: running (pid {self.pid}) - port {PORT}" if self.pid else f"Service: running - port {PORT}"
+            if self.pid:
+                return f"Service: running (pid {self.pid}) - port {PORT}"
+            return f"Service: running - port {PORT}"
         return f"Service: stopped - port {PORT}"
 
     def build_menu(self):

@@ -4,11 +4,11 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any
 
 from osiris.core.ids import new_id
-
 
 DEFAULT_MAX_RETRIES = 3
 DEFAULT_RETRY_DELAY = 0.5  # seconds
@@ -36,13 +36,13 @@ class Step:
 class Plan:
     """Un plan d'exécution composé d'étapes."""
     name: str = "unnamed"
-    steps: List[Step] = field(default_factory=list)
+    steps: list[Step] = field(default_factory=list)
     #: Index de l'étape courante (0-based)
     current_index: int = 0
     #: Étapes terminées avec succès
-    completed: List[str] = field(default_factory=list)
+    completed: list[str] = field(default_factory=list)
     #: Étapes ayant échoué (pour référence)
-    failed: List[str] = field(default_factory=list)
+    failed: list[str] = field(default_factory=list)
 
     def add_step(self, name: str, action: Callable[[], bool], description: str = "") -> Step:
         """Ajoute une étape au plan."""
@@ -286,12 +286,15 @@ class TaskOrchestrator:
         self.retry_delay = delay
 
     def __repr__(self) -> str:
-        return f"<TaskOrchestrator task_id={self.task_id} status={self.status} steps={len(self.plan.steps)}>"
+        return (
+            f"<TaskOrchestrator task_id={self.task_id} status={self.status} "
+            f"steps={len(self.plan.steps)}>"
+        )
 
 
 def make_orchestrator(
     objective: str,
-    steps: List[tuple[str, Callable[[], bool], str | None]] | None = None,
+    steps: list[tuple[str, Callable[[], bool], str | None]] | None = None,
     *,
     max_retries: int = DEFAULT_MAX_RETRIES,
     retry_delay: float = DEFAULT_RETRY_DELAY,

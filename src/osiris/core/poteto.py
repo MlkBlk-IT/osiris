@@ -16,11 +16,10 @@ from __future__ import annotations
 
 import json
 import time
-from typing import Any, Optional, Literal
+from typing import Any, Literal
 
 from osiris.core.db import get_conn
 from osiris.core.ids import new_id
-
 
 #: Statuts d'étape possibles.
 StepStatus = Literal["pending", "running", "done", "failed", "skipped"]
@@ -105,7 +104,9 @@ class Poteto:
         )
         conn = get_conn()
         conn.execute(
-            "INSERT OR REPLACE INTO poteto (task_id, state, plan, step_status, step_current, failures, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT OR REPLACE INTO poteto "
+            "(task_id, state, plan, step_status, step_current, failures, created_at, updated_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 self.task_id,
                 self.status.value if hasattr(self.status, "value") else self.status,
@@ -120,7 +121,7 @@ class Poteto:
         conn.commit()
 
     @classmethod
-    def _load_from_db(cls, task_id: str) -> "Poteto":
+    def _load_from_db(cls, task_id: str) -> Poteto:
         """Charge un orchestrateur depuis SQLite."""
         conn = get_conn()
         row = conn.execute("SELECT * FROM poteto WHERE task_id = ?", (task_id,)).fetchone()
@@ -283,7 +284,8 @@ class Poteto:
         self._set_step_status(index, "pending")
         # Décale les étapes suivantes
         for i in range(index + 1, len(self.steps)):
-            self._set_step_status(i, self._get_step_status(i - 1) if i - 1 in self.step_statuses else "pending")
+            prev = self._get_step_status(i - 1) if i - 1 in self.step_statuses else "pending"
+            self._set_step_status(i, prev)
         self.updated_at = time.time()
         return index
 
@@ -331,7 +333,7 @@ class Poteto:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "Poteto":
+    def from_dict(cls, data: dict[str, Any]) -> Poteto:
         """Désérialise depuis un dictionnaire."""
         p = cls(
             objective=data.get("objective", ""),
@@ -365,7 +367,7 @@ class Poteto:
         return json.dumps(self.to_dict(), ensure_ascii=False, sort_keys=True)
 
     @classmethod
-    def loads(cls, raw: str) -> "Poteto":
+    def loads(cls, raw: str) -> Poteto:
         """Désérialise depuis JSON."""
         return cls.from_dict(json.loads(raw))
 
@@ -393,7 +395,12 @@ class Poteto:
         }
 
 
-def start_objective(objective: str, steps: list[str] | None = None, task_id: str | None = None, persist: bool = False) -> Poteto:
+def start_objective(
+    objective: str,
+    steps: list[str] | None = None,
+    task_id: str | None = None,
+    persist: bool = False,
+) -> Poteto:
     """Factory pour créer un nouvel orchestrateur.
 
     Args:
