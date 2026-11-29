@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `npm/package.json` version synced to 0.2.0 and ruff E501 line-length errors fixed. The `Publish` run triggered by the `v0.2.0` release failed its preflight (pyproject 0.2.0 vs npm 0.1.2); the tag `v0.2.0` predates this fix, so 0.2.0 is not yet published on PyPI / npm.
+
+## [0.2.0] — 2026-11-29
+
+### Added
+
+- **Poteto orchestrator** and **task_orchestrator** (retry / resume on failure).
+- **Tech-debt ledger** (open / paid, priority, linked task).
+
+### Changed
+
+- **Typed, addressable `MemoryStore`** (kind / scope / pinned) replaces Cavemem.
+
 ## [0.1.2] - 2026-11-06
 
 ### Fixed
