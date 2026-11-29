@@ -1,6 +1,6 @@
 [project]
 name = "mcp-osiris"
-version = "0.1.2"
+version = "0.2.0"
 description = "OSIRIS — context engine cache-aware pour agents IA (serveur MCP local, provider-agnostic)."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -25,6 +25,9 @@ dependencies = [
     "PyYAML>=6.0",
     "rich>=13.0.0",
     "tiktoken>=0.7.0",
+    # System tray (Windows): ships with the package, no extra step.
+    "pystray>=0.19; sys_platform == 'win32'",
+    "pillow>=10.0; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]
@@ -38,6 +41,10 @@ dev = [
 mcp-osiris = "osiris.server:main"
 osiris = "osiris.cli:main"
 osiris-dashboard = "osiris.dashboard.server:main"
+
+[project.gui-scripts]
+# System tray icon (no console window): dashboard, health/audit/report, MCP client config.
+osiris-tray = "osiris.tray:main"
 
 [project.urls]
 Homepage = "https://github.com/MlkBlk-IT/osiris"

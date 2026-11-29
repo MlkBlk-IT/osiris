@@ -2,16 +2,6 @@
   <img src="https://raw.githubusercontent.com/MlkBlk-IT/osiris/main/docs/mlkblk-banner-v5.svg" width="100%" alt="OSIRIS — Cache-aware context engine & state governor for AI agents" />
 </p>
 
-
-> **Part of the [MLKBLK-IT ecosystem](https://github.com/MlkBlk-IT)** — local-first AI infrastructure,
-> CPU-only, documented honestly.
->
-> **Stack:** [IcyLoom](https://github.com/MlkBlk-IT/icy-loom) (MCP tool gateway) ·
-> [Osiris](https://github.com/MlkBlk-IT/osiris) (context engine) ·
-> [KYRX](https://github.com/MlkBlk-IT/kyrx) (agent-fleet coordination) ·
-> [IcyCache](https://github.com/MlkBlk-IT/icycache) (LLM gateway + cache) ·
-> [Loom](https://github.com/MlkBlk-IT/mcp-loom-mcp) (portable context server)
-
 # OSIRIS
 
 [![PyPI](https://img.shields.io/pypi/v/mcp-osiris?style=flat-square)](https://pypi.org/project/mcp-osiris/)
@@ -33,6 +23,15 @@
 | 🧹 privacy | A database backup file was removed from the git history | verified: 0 matches in all refs |
 | 🎨 visuals | Unified MLKBLK banner v5 (same design system as the profile) | `docs/mlkblk-banner-v5.svg` |
 | ⚠️ note | Commit SHAs changed with the history rewrite — re-clone, or `git fetch && git reset --hard origin/<branch>` | — |
+## What's new — 2026-11-29 (v0.2.0 — orchestrator, cavemem, debt ledger)
+
+| Change | What it means |
+|---|---|
+| **Poteto orchestrator** | New `src/osiris/core/poteto.py` — compact plan→steps→status tracking with resume-on-failure: `mark_done()`, `mark_failed(reason)`, `retry_step()`, `progress_percentage()`. Plus `task_orchestrator.py` — `make_orchestrator(objective, steps, max_retries, retry_delay)` → `TaskOrchestrator.run()` returning full step counters (`status`, `completed_steps`, `failed_steps`). A long task survives a failed step instead of dying. |
+| **Cavemem** | Extended `src/osiris/core/memory.py` — a compact caveman-style key→value store, LRU-capped, session-persistent. Terse facts an agent carries between turns without spending prompt tokens on prose. |
+| **Debt ledger** | New `src/osiris/core/debt_ledger.py` — a technological-debt register (id, description, priority, timestamp, status open/paid, linked task). `add`, `mark_paid`, `count_open`, `get_open`, `list_by_priority`. Unpaid debt stays visible instead of being forgotten. |
+
+Verified runtime (isolated temp DB): `debt_ledger` add → `count_open=1` → `mark_paid` → `count_open=0`; `poteto` progress `33.33%`, `retry_step → True`; `task_orchestrator.run()` returns the full step counters.
 
 ## What's new — 2026-11-04
 

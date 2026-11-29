@@ -10,6 +10,7 @@ arguments bruts ; OSIRIS canonicalise, digeste et decide.
 
 from __future__ import annotations
 
+import asyncio
 import inspect
 import json
 import sys
@@ -1473,6 +1474,10 @@ def osiris_handoff(
 
 if DISPATCH_ONLY:
 
+    # Ops dont l'implementation est bloquante (sqlite/tiktoken/redact) et qu'on
+    # execute hors de la boucle d'evenements via asyncio.to_thread.
+    _BLOCKING_OPS = frozenset({"observe", "recall", "checkpoint"})
+
     @mcp.tool(name="osiris.call")
     async def osiris_call(op: str, args: str = "") -> dict[str, Any]:
         """Point d'entree unique : `op` = plan|precheck|observe|recall|checkpoint|handoff.
@@ -1509,9 +1514,16 @@ if DISPATCH_ONLY:
             if not isinstance(parsed, dict):
                 raise InvalidInput("args doivent etre un objet JSON")
             kwargs = parsed
-        result = handler(**kwargs)
-        if inspect.isawaitable(result):
-            result = await result
+        # Chemin chaud : observe/recall/checkpoint font sqlite + tiktoken +
+        # redact de facon bloquante. Les executer dans la boucle d'evenements
+        # gèle tous les autres appels (latence p50/p95 degraadee). On les
+        # offload vers un thread pour rendre la boucle a d'autres requetes.
+        if op in _BLOCKING_OPS and not inspect.iscoroutinefunction(handler):
+            result = await asyncio.to_thread(handler, **kwargs)
+        else:
+            result = handler(**kwargs)
+            if inspect.isawaitable(result):
+                result = await result
         return result
 
 

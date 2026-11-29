@@ -87,7 +87,7 @@ class Settings:
 
     server_name: str = "osiris"
     #: Doit rester aligne sur `pyproject.toml` (`project.version`).
-    version: str = "0.1.2"
+    version: str = "0.2.0"
     log_level: str = field(default_factory=lambda: os.getenv("OSIRIS_LOG_LEVEL", "INFO"))
 
     #: Repertoire d'etat OSIRIS (base, rapports, caches).
