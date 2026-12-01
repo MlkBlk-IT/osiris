@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MlkBlk-IT/osiris/main/docs/mlkblk-banner-v5.svg" width="100%" alt="OSIRIS — Cache-aware context engine & state governor for AI agents" />
+  <img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-v5.svg" width="100%" alt="OSIRIS — Cache-aware context engine & state governor for AI agents" />
 </p>
 
 # OSIRIS
 
-[![PyPI](https://img.shields.io/pypi/v/mcp-osiris?style=flat-square)](https://pypi.org/project/mcp-osiris/)
-[![npm](https://img.shields.io/npm/v/osiris-mcp?style=flat-square)](https://www.npmjs.com/package/osiris-mcp)
-[![Python](https://img.shields.io/badge/python-3.12%2B-blue?style=flat-square)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/mcp-osiris?style=for-the-badge&logo=pypi&logoColor=white&labelColor=0b1f4d&color=fbbc04)](https://pypi.org/project/mcp-osiris/)
+[![npm](https://img.shields.io/npm/v/osiris-mcp?style=for-the-badge&logo=npm&logoColor=white&labelColor=0b1f4d&color=ea4335)](https://www.npmjs.com/package/osiris-mcp)
+[![Python](https://img.shields.io/badge/python-3.12%2B-4285f4?style=for-the-badge&logo=python&logoColor=white&labelColor=0b1f4d)](https://www.python.org/downloads/)
+[![License](https://img.shields.io/badge/license-MIT-34a853?style=for-the-badge&labelColor=0b1f4d)](LICENSE)
 
 **Cache-aware context engine & state governor for AI agents.** Standard MCP server, local-first, independent of any model provider.
 
@@ -399,6 +399,8 @@ uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
 | `OSIRIS_CACHE_TTL_S` | `300` | Cache TTL (seconds) |
 | `OSIRIS_PRUNE_THRESHOLD_TOKENS` | `40000` | Prune threshold |
 | `OSIRIS_DISPATCH_ONLY` | `0` | `1` → exposes only `osiris.call` |
+
+<p align="center">Part of the <a href="https://github.com/MlkBlk-IT">MLKBLK-IT ecosystem</a> — local-first AI infrastructure.</p>
 
 ---
 
