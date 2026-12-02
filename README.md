@@ -13,6 +13,14 @@
 
 > OSIRIS makes AI agents cheaper, faster, and more reliable: fewer tokens, fewer loops, zero unnecessary tools, and zero loss of context.
 
+## What's new — 2026-12-02 — CI green (ruff 38→0), v0.2.0 packaging & ecosystem sync
+
+| Tag | Change | Evidence |
+|---|---|---|
+| ✅ CI | Fixed all `ruff` lint errors (**38 → 0**, E501 line-wrapping) + synced npm version to `0.2.0`; 146 tests green | commit `1a6fcd7` (2026-11-29) |
+| 📦 packaging | Documented PyPI/npm v0.2.0 publication repair status transparently | commit `9730796` (2026-11-29) |
+| 🎨 ecosystem | Unified profile-hosted MLKBLK banner v5, normalized badges & ecosystem links | commit `55e5964` (2026-11-30) |
+
 ## What's new — 2026-11-28 — Repository hygiene & unified visuals
 
 | Tag | Change | Evidence |
