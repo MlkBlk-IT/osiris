@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-v5.svg" width="100%" alt="OSIRIS — Cache-aware context engine & state governor for AI agents" />
+  <img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-v8.svg" width="100%" alt="OSIRIS — Cache-aware context engine & state governor for AI agents" />
 </p>
 
 # OSIRIS
@@ -8,8 +8,8 @@
 [![npm](https://img.shields.io/npm/v/osiris-mcp?style=for-the-badge&logo=npm&logoColor=white&labelColor=0b1f4d&color=ea4335)](https://www.npmjs.com/package/osiris-mcp)
 [![Python](https://img.shields.io/badge/python-3.12%2B-4285f4?style=for-the-badge&logo=python&logoColor=white&labelColor=0b1f4d)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-34a853?style=for-the-badge&labelColor=0b1f4d)](LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/MlkBlk-IT/osiris/total?style=for-the-badge&logo=github&label=Downloads&labelColor=0b1f4d&color=22c55e)](https://github.com/MlkBlk-IT/osiris/releases)
-[![Page Views](https://komarev.com/ghpvc/?username=MlkBlk-IT-osiris&style=for-the-badge&color=0ea5e9&label=PAGE+VIEWS&labelColor=0b1f4d)](https://github.com/MlkBlk-IT/osiris)
+[![Downloads](https://img.shields.io/github/downloads/MlkBlk-IT/osiris/total?style=for-the-badge&logo=github&label=Downloads&labelColor=0b1f4d&color=34a853)](https://github.com/MlkBlk-IT/osiris/releases)
+[![Page Views](https://komarev.com/ghpvc/?username=MlkBlk-IT-osiris&style=for-the-badge&color=4285f4&label=PAGE+VIEWS&labelColor=0b1f4d)](https://github.com/MlkBlk-IT/osiris)
 
 **Cache-aware context engine & state governor for AI agents.** Standard MCP server, local-first, independent of any model provider.
 
