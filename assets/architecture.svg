@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">osiris architecture</title><desc id="desc">A cache-aware MCP context engine with reference pruning, adaptive thresholds and loop protection.</desc>
+  <rect x="2" y="2" width="1196" height="416" rx="24" fill="#0d1117" stroke="#4b91f1" stroke-width="3"/>
+  <text x="48" y="64" fill="#f0f6fc" font-family="Segoe UI,Arial,sans-serif" font-size="28" font-weight="700">osiris · architecture</text>
+  <rect x="60" y="126" width="280" height="112" rx="16" fill="#161b22" stroke="#2dd4bf" stroke-width="2"/>
+  <rect x="460" y="126" width="280" height="112" rx="16" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <rect x="860" y="126" width="280" height="112" rx="16" fill="#161b22" stroke="#2dd4bf" stroke-width="2"/>
+  <path d="M340 182H460M740 182H860" stroke="#b7c5d6" stroke-width="3"/><path d="m446 173 14 9-14 9m400-18-14 9 14 9" fill="none" stroke="#b7c5d6" stroke-width="3"/>
+  <text x="200" y="176" text-anchor="middle" fill="#f0f6fc" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700">Input</text>
+  <text x="200" y="207" text-anchor="middle" fill="#b7c5d6" font-family="Segoe UI,Arial,sans-serif" font-size="15">Local client / data</text>
+  <text x="600" y="176" text-anchor="middle" fill="#f0f6fc" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700">osiris</text>
+  <text x="600" y="207" text-anchor="middle" fill="#b7c5d6" font-family="Segoe UI,Arial,sans-serif" font-size="15">Python · MCP</text>
+  <text x="1000" y="176" text-anchor="middle" fill="#f0f6fc" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700">Output</text>
+  <text x="1000" y="207" text-anchor="middle" fill="#b7c5d6" font-family="Segoe UI,Arial,sans-serif" font-size="15">Documented interface</text>
+  <text x="60" y="304" fill="#b7c5d6" font-family="Segoe UI,Arial,sans-serif" font-size="16">A cache-aware MCP context engine with reference pruning, adaptive thresholds and loop protection.</text>
+  <text x="60" y="360" fill="#2dd4bf" font-family="Segoe UI,Arial,sans-serif" font-size="16">Self-hosted SVG · readable on dark and light GitHub themes</text>
+</svg>
