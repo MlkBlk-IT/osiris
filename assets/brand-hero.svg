@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
-  <title id="title">osiris</title><desc id="desc">A cache-aware MCP context engine with reference pruning, adaptive thresholds and loop protection.</desc>
-  <rect x="2" y="2" width="1196" height="296" rx="24" fill="#0d1117" stroke="#4b91f1" stroke-width="3"/>
-  <path d="M42 238H1158" stroke="#2dd4bf" stroke-width="3" opacity=".85"/>
-  <circle cx="78" cy="74" r="8" fill="#2dd4bf"/><circle cx="105" cy="74" r="8" fill="#58a6ff"/>
-  <text x="48" y="150" fill="#f0f6fc" font-family="Segoe UI,Arial,sans-serif" font-size="48" font-weight="700">osiris</text>
-  <text x="50" y="198" fill="#b7c5d6" font-family="Segoe UI,Arial,sans-serif" font-size="20">A cache-aware MCP context engine with reference pruning, adaptive thresholds and loop protection.</text>
-  <text x="50" y="270" fill="#2dd4bf" font-family="Segoe UI,Arial,sans-serif" font-size="16">LOCAL-FIRST  ·  OPEN ENGINEERING  ·  PYTHON · MCP</text>
-</svg>
