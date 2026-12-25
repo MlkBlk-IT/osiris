@@ -1,5 +1,10 @@
+> [!WARNING]
+> **LEGACY / ARCHIVED REPOSITORY (Retired 2026-12-25)**
+> **Osiris** is permanently retired from the active MlkBlk-IT runtime stack and preserved here read-only for historical reference.
+> Active replacements: **[Smart-MCP-Router](https://github.com/MlkBlk-IT/Smart-MCP-Router)** (frozen KV-cache prefix & context economy) and **[Unified-Memory-MCP](https://github.com/MlkBlk-IT/Unified-Memory-MCP)** (cross-agent shared state).
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-v8.svg" width="100%" alt="OSIRIS — Cache-aware context engine & state governor for AI agents" />
+  <img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-current.svg" width="100%" alt="OSIRIS — Cache-aware context engine & state governor for AI agents" />
 </p>
 
 # OSIRIS
